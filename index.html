@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ZANNFOTOLIVE — Studio Live Photo Futuristik</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron (futuristic logo) & Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              red: '#ff1e3c',
+              glow: '#ff3b5c',
+              dark: '#050505',
+              card: '#0f0f13',
+              border: '#24242e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Futuristic Theme & Custom Scrollbar */
+    body {
+      background-color: #050505;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 30, 60, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(255, 59, 92, 0.08), transparent 40%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 10px rgba(255, 30, 60, 0.7), 0 0 24px rgba(255, 30, 60, 0.4);
+    }
+
+    .neon-border {
+      border: 1px solid rgba(255, 30, 60, 0.35);
+      box-shadow: 0 0 18px rgba(255, 30, 60, 0.12), inset 0 0 12px rgba(255, 30, 60, 0.04);
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, #ff1e3c 0%, #c80e28 100%);
+      box-shadow: 0 4px 18px rgba(255, 30, 60, 0.45);
+      transition: all 0.2s ease;
+    }
+    .neon-btn:hover {
+      background: linear-gradient(135deg, #ff3b5c 0%, #ff1e3c 100%);
+      box-shadow: 0 6px 24px rgba(255, 59, 92, 0.65);
+      transform: translateY(-1px);
+    }
+    .neon-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1f1f28;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ff1e3c;
+      border: 2px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 30, 60, 0.8);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ff1e3c;
+      border: 2px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 30, 60, 0.8);
+    }
+
+    /* Preset Active State */
+    .preset-btn.active {
+      background: rgba(255, 30, 60, 0.18);
+      border-color: #ff1e3c;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 30, 60, 0.35);
+    }
+
+    /* Hide scrollbar for horizontal chip lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-neon-red selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('studio')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff1e3c] to-[#7a0014] flex items-center justify-center shadow-[0_0_15px_rgba(255,30,60,0.6)]">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.636-6.364l-2.121 2.121m-4.486 4.486l-2.121 2.121m0-8.728l2.121 2.121m4.486 4.486l2.121 2.121" />
+            <circle cx="12" cy="12" r="3" fill="currentColor" />
+          </svg>
+        </div>
+        <span class="font-display font-black tracking-wider text-base sm:text-xl text-white">
+          ZANN<span class="text-[#ff1e3c] neon-text">FOTO</span>LIVE
+        </span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center bg-[#0f0f13] p-1 rounded-xl border border-white/10">
+        <button data-tab="studio" onclick="switchTab('studio')" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-[#ff1e3c] text-white shadow-[0_0_12px_rgba(255,30,60,0.5)]">
+          Studio
+        </button>
+        <button data-tab="editor" onclick="switchTab('editor')" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-white">
+          Editor
+        </button>
+        <button data-tab="riwayat" onclick="switchTab('riwayat')" class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-white flex items-center gap-1.5">
+          Riwayat
+          <span id="history-badge" class="hidden bg-[#ff1e3c] text-white text-[10px] px-1.5 py-0.5 rounded-full leading-none">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-16">
+
+    <!-- Hidden File Inputs -->
+    <input id="file-upload" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
+    <input id="camera-fallback" type="file" accept="image/*" capture="environment" class="hidden" />
+
+    <!-- ========================================== -->
+    <!-- TAB 1: STUDIO (LIVE PHOTO CREATOR)         -->
+    <!-- ========================================== -->
+    <section id="tab-studio" class="tab-panel">
+      <!-- Upload Action Bar (Always accessible) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-[#0f0f13] p-3.5 sm:p-4 rounded-2xl neon-border">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openCameraModal('photo')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center gap-2 transition">
+            <svg class="w-4 h-4 text-[#ff3b5c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+            AMBIL FOTO
+          </button>
+          <button onclick="openCameraModal('live')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide bg-[#ff1e3c]/20 hover:bg-[#ff1e3c]/35 border border-[#ff1e3c]/50 text-[#ff3b5c] flex items-center gap-2 transition shadow-[0_0_12px_rgba(255,30,60,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-[#ff1e3c] animate-pulse"></span>
+            KAMERA LIVE
+          </button>
+          <button id="btn-goto-edit" onclick="switchTab('editor')" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white items-center gap-2 transition">
+            <svg class="w-4 h-4 text-[#ff3b5c]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            EDIT FOTO
+          </button>
+        </div>
+        <div id="photo-meta-bar" class="hidden items-center gap-3 text-xs text-zinc-400">
+          <span id="photo-name" class="truncate max-w-[160px] text-zinc-200 font-medium"></span>
+          <button onclick="removePhoto()" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-400 font-semibold transition">
+            Hapus
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Live Canvas Preview -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="relative bg-[#0f0f13] rounded-2xl neon-border overflow-hidden flex items-center justify-center min-h-[320px] sm:min-h-[420px] p-3">
+            <!-- Empty Placeholder -->
+            <div id="empty-state" class="text-center p-6 sm:p-10 flex flex-col items-center gap-4">
+              <div class="w-20 h-20 rounded-2xl bg-[#ff1e3c]/10 border border-[#ff1e3c]/30 flex items-center justify-center shadow-[0_0_30px_rgba(255,30,60,0.2)]">
+                <svg class="w-10 h-10 text-[#ff3b5c]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-white">Ubah Foto Jadi Live Photo</h2>
+                <p class="text-sm text-zinc-400 mt-1 max-w-md">
+                  Upload foto (JPG, PNG, WEBP) atau ambil langsung dari kamera. Semua proses dilakukan 100% di perangkat Anda tanpa diunggah ke server.
+                </p>
+              </div>
+              <div class="flex flex-wrap justify-center gap-3 mt-1">
+                <button onclick="document.getElementById('file-upload').click()" class="neon-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white">Pilih Dari Galeri</button>
+                <button onclick="openCameraModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10">Buka Kamera</button>
+              </div>
+            </div>
+
+            <!-- Canvas Wrapper -->
+            <div id="canvas-wrapper" class="hidden w-full flex-col items-center justify-center relative">
+              <!-- Live Badge -->
+              <div class="absolute top-2 left-2 z-10 flex items-center gap-1.5 bg-black/70 backdrop-blur px-2.5 py-1 rounded-full border border-[#ff1e3c]/50 text-[11px] font-bold tracking-wider">
+                <span id="live-dot" class="w-2 h-2 rounded-full bg-[#ff1e3c] animate-pulse"></span>
+                <span id="live-badge-text">LIVE</span>
+              </div>
+
+              <!-- Side-by-Side Comparison Container -->
+              <div id="compare-container" class="w-full flex items-center justify-center gap-2">
+                <div id="orig-compare-box" class="hidden flex-col items-center w-1/2">
+                  <span class="text-[11px] text-zinc-400 mb-1 font-semibold uppercase tracking-wider">Foto Asli</span>
+                  <canvas id="original-canvas" class="w-full h-auto max-h-[380px] object-contain rounded-xl border border-white/15 bg-black"></canvas>
+                </div>
+                <div id="live-compare-box" class="flex flex-col items-center w-full">
+                  <span id="live-compare-label" class="hidden text-[11px] text-[#ff3b5c] mb-1 font-semibold uppercase tracking-wider">Live Photo</span>
+                  <canvas id="preview-canvas" class="w-full h-auto max-h-[420px] object-contain rounded-xl border border-white/10 bg-black"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playback Controls Bar -->
+          <div class="bg-[#0f0f13] rounded-2xl p-3.5 border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="triggerGeneratePreview()" class="neon-btn px-3.5 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.39 7.26H22l-6.18 4.49L18.2 21 12 16.51 5.8 21l2.38-7.25L2 9.26h7.61L12 2z"/></svg>
+                BUAT LIVE PHOTO
+              </button>
+              <button id="btn-play" onclick="playAnimation()" class="px-3 py-2 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-[#ff3b5c]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                PLAY
+              </button>
+              <button id="btn-pause" onclick="pauseAnimation()" class="px-3 py-2 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-zinc-300" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                PAUSE
+              </button>
+              <button id="btn-preview" onclick="replayPreview()" class="px-3 py-2 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10">
+                PREVIEW
+              </button>
+              <button onclick="resetAnimationSettings()" class="px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-white/10">
+                RESET
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-loop" onclick="toggleLoop()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#ff1e3c]/20 text-[#ff3b5c] border border-[#ff1e3c]/40">
+                LOOP: ON
+              </button>
+              <button id="btn-compare" onclick="toggleCompare()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10">
+                BANDINGKAN
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Scrubber -->
+          <div class="flex items-center gap-3 px-1">
+            <span id="time-current" class="text-[11px] font-mono text-zinc-400 w-10">0.0s</span>
+            <input id="progress-scrubber" type="range" min="0" max="100" value="0" oninput="scrubAnimation(this.value)" />
+            <span id="time-total" class="text-[11px] font-mono text-zinc-400 w-10 text-right">4.0s</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Animation & Export Controls -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <!-- Animation Presets Card -->
+          <div class="bg-[#0f0f13] rounded-2xl p-4 sm:p-5 border border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                <span class="w-1.5 h-4 bg-[#ff1e3c] rounded-full inline-block"></span>
+                Efek Animasi
+              </h3>
+              <span id="active-preset-label" class="text-xs font-semibold text-[#ff3b5c]">Zoom In</span>
+            </div>
+            <div id="preset-grid" class="grid grid-cols-2 sm:grid-cols-2 gap-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Animation Parameters Card -->
+          <div class="bg-[#0f0f13] rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col gap-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-[#ff1e3c] rounded-full inline-block"></span>
+              Pengaturan Gerakan
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-zinc-400">Kecepatan</span>
+                  <span id="val-speed" class="text-white font-semibold">1.0x</span>
+                </div>
+                <input id="ctrl-speed" type="range" min="0.4" max="2.5" step="0.1" value="1.0" oninput="updateAnimCtrl()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-zinc-400">Durasi</span>
+                  <span id="val-duration" class="text-white font-semibold">4.0 dtk</span>
+                </div>
+                <input id="ctrl-duration" type="range" min="2" max="10" step="0.5" value="4" oninput="updateAnimCtrl()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-zinc-400">Intensitas</span>
+                  <span id="val-intensity" class="text-white font-semibold">60%</span>
+                </div>
+                <input id="ctrl-intensity" type="range" min="10" max="100" step="5" value="60" oninput="updateAnimCtrl()" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-zinc-400">Tingkat Zoom</span>
+                  <span id="val-zoom" class="text-white font-semibold">1.18x</span>
+                </div>
+                <input id="ctrl-zoom" type="range" min="1.05" max="1.6" step="0.01" value="1.18" oninput="updateAnimCtrl()" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5">Arah Gerakan</label>
+              <select id="ctrl-direction" onchange="updateAnimCtrl()" class="w-full bg-[#181820] border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff1e3c]">
+                <option value="auto">Otomatis</option>
+                <option value="left">Kiri</option>
+                <option value="right">Kanan</option>
+                <option value="up">Atas</option>
+                <option value="down">Bawah</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Save & Export Card -->
+          <div class="bg-[#0f0f13] rounded-2xl p-4 sm:p-5 neon-border flex flex-col gap-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-[#ff1e3c] rounded-full inline-block"></span>
+              Simpan & Download
+            </h3>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Format File</label>
+                <select id="export-format" class="w-full bg-[#181820] border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff1e3c]">
+                  <option value="mp4">MP4 (Video)</option>
+                  <option value="webm">WEBM (Video)</option>
+                  <option value="gif">GIF (Animasi)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">Kualitas</label>
+                <select id="export-quality" class="w-full bg-[#181820] border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff1e3c]">
+                  <option value="480">480p (Hemat)</option>
+                  <option value="720" selected>720p (HD)</option>
+                  <option value="1080">1080p (Full HD)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Nama File</label>
+              <input id="export-filename" type="text" value="zannfotolive-hasil" class="w-full bg-[#181820] border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff1e3c]" placeholder="nama-file-anda" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="exportLivePhoto('download')" class="neon-btn py-2.5 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                DOWNLOAD
+              </button>
+              <button onclick="exportLivePhoto('share')" class="py-2.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4 text-[#ff3b5c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                BAGIKAN
+              </button>
+            </div>
+
+            <!-- Honest Technical Notice -->
+            <p class="text-[11px] leading-relaxed text-zinc-400 bg-black/40 border border-white/5 rounded-xl p-2.5">
+              <strong class="text-zinc-200">Info Format:</strong> Ekspor MP4, WEBM, dan GIF adalah format video/animasi yang cocok untuk galeri Android dan media sosial, bukan bundel <em>Apple Live Photo</em> asli (.HEIC+.MOV). Jika browser tidak mendukung MP4 secara native, sistem akan otomatis beralih ke WEBM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: EDITOR FOTO (NON-DESTRUCTIVE)       -->
+    <!-- ========================================== -->
+    <section id="tab-editor" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Editor Preview Canvas -->
+        <div class="lg:col-span-7 bg-[#0f0f13] rounded-2xl neon-border p-4 flex flex-col items-center justify-center min-h-[340px]">
+          <p id="editor-empty-msg" class="text-sm text-zinc-400 text-center">
+            Belum ada foto yang dipilih. Silakan upload atau ambil foto di tab <strong>Studio</strong> terlebih dahulu.
+          </p>
+          <canvas id="editor-canvas" class="hidden w-full h-auto max-h-[460px] object-contain rounded-xl border border-white/10 bg-black"></canvas>
+          <div id="editor-actions-bar" class="hidden w-full flex-wrap justify-between items-center gap-2 mt-4 pt-3 border-t border-white/10">
+            <button onclick="resetEdits()" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10">
+              Reset Edit
+            </button>
+            <button onclick="applyAndGoStudio()" class="neon-btn px-5 py-2 rounded-xl text-xs font-bold text-white">
+              Terapkan & Kembali ke Studio
+            </button>
+          </div>
+        </div>
+
+        <!-- Editor Controls -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <!-- Crop & Transform -->
+          <div class="bg-[#0f0f13] rounded-2xl p-4 border border-white/10">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Crop, Putar & Flip</h3>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button onclick="setCrop('original')" data-crop="original" class="crop-btn preset-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10 text-zinc-200">Asli</button>
+              <button onclick="setCrop('1:1')" data-crop="1:1" class="crop-btn preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10 text-zinc-200">1:1</button>
+              <button onclick="setCrop('4:5')" data-crop="4:5" class="crop-btn preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10 text-zinc-200">4:5</button>
+              <button onclick="setCrop('16:9')" data-crop="16:9" class="crop-btn preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10 text-zinc-200">16:9</button>
+              <button onclick="setCrop('9:16')" data-crop="9:16" class="crop-btn preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10 text-zinc-200">9:16</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button onclick="rotateImage(-90)" class="py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white">↺ Kiri 90°</button>
+              <button onclick="rotateImage(90)" class="py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white">↻ Kanan 90°</button>
+              <button onclick="toggleFlip('h')" class="py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white">⇄ Flip H</button>
+              <button onclick="toggleFlip('v')" class="py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-white">⇅ Flip V</button>
+            </div>
+          </div>
+
+          <!-- Adjustments -->
+          <div class="bg-[#0f0f13] rounded-2xl p-4 border border-white/10 flex flex-col gap-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white">Penyesuaian Warna</h3>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-zinc-400">Kecerahan</span><span id="val-bright" class="text-white">100%</span></div>
+              <input id="edit-bright" type="range" min="40" max="180" value="100" oninput="updateEditControls()" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-zinc-400">Kontras</span><span id="val-contrast" class="text-white">100%</span></div>
+              <input id="edit-contrast" type="range" min="40" max="180" value="100" oninput="updateEditControls()" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-zinc-400">Saturasi</span><span id="val-sat" class="text-white">100%</span></div>
+              <input id="edit-sat" type="range" min="0" max="200" value="100" oninput="updateEditControls()" />
+            </div>
+            <div class="pt-1">
+              <span class="block text-xs text-zinc-400 mb-2">Filter Cepat</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setFilter('normal')" data-filter="normal" class="filter-btn preset-btn active py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10">Normal</button>
+                <button onclick="setFilter('vivid')" data-filter="vivid" class="filter-btn preset-btn py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10">Vivid</button>
+                <button onclick="setFilter('cinematic')" data-filter="cinematic" class="filter-btn preset-btn py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10">Cinematic</button>
+                <button onclick="setFilter('bw')" data-filter="bw" class="filter-btn preset-btn py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10">B&W</button>
+                <button onclick="setFilter('vintage')" data-filter="vintage" class="filter-btn preset-btn py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10">Vintage</button>
+                <button onclick="setFilter('neonred')" data-filter="neonred" class="filter-btn preset-btn py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 border border-white/10">Neon Red</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text & Sticker Overlays -->
+          <div class="bg-[#0f0f13] rounded-2xl p-4 border border-white/10 flex flex-col gap-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white">Teks & Stiker</h3>
+            <div class="flex gap-2">
+              <input id="edit-text" type="text" placeholder="Tulis teks overlay..." oninput="updateEditControls()" class="flex-1 bg-[#181820] border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#ff1e3c]" />
+              <input id="edit-text-color" type="color" value="#ffffff" oninput="updateEditControls()" class="w-10 h-9 rounded-lg bg-transparent border border-white/15 cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1"><span class="text-zinc-400">Ukuran Teks</span><span id="val-text-size">36px</span></div>
+  <!-- Camera Capture Modal (Live Photo 3s + Flash + Switch Camera) -->
+  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <!-- Screen Flash Overlay -->
+    <div id="screen-flash" class="hidden fixed inset-0 z-[60] bg-white pointer-events-none transition-opacity duration-150"></div>
+
+    <div class="bg-[#0f0f13] rounded-2xl neon-border max-w-lg w-full overflow-hidden flex flex-col max-h-[95vh]">
+      <!-- Header -->
+      <div class="p-3.5 sm:p-4 border-b border-white/10 flex justify-between items-center gap-2">
+        <div class="flex items-center gap-2">
+          <h3 class="font-bold text-white text-sm">Kamera ZANNFOTOLIVE</h3>
+          <span id="flash-status-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-white/10">Flash: OFF</span>
+        </div>
+        <button onclick="closeCameraModal()" class="text-zinc-400 hover:text-white text-2xl leading-none px-1">&times;</button>
+      </div>
+
+      <!-- Mode & Flash Controls -->
+      <div class="px-3.5 py-2.5 bg-black/60 border-b border-white/5 flex flex-wrap items-center justify-between gap-2">
+        <!-- Mode Pengambilan -->
+        <div class="flex bg-[#181820] p-0.5 rounded-xl border border-white/10">
+          <button id="cam-mode-photo" onclick="setCameraMode('photo')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#ff1e3c] text-white transition">
+            Foto Biasa
+          </button>
+          <button id="cam-mode-live" onclick="setCameraMode('live')" class="px-3 py-1 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition">
+            Foto Live (3d)
+          </button>
+        </div>
+
+        <!-- Kontrol Flash & Ganti Kamera -->
+        <div class="flex items-center gap-1.5">
+          <button id="btn-flash-toggle" onclick="cycleFlashMode()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 flex items-center gap-1 transition">
+            ⚡ <span id="flash-mode-label">OFF</span>
+          </button>
+          <button onclick="switchCameraFacing()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 flex items-center gap-1 transition" title="Ganti Kamera Depan/Belakang">
+            🔄 <span class="hidden sm:inline">Balik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Preview -->
+      <div class="relative p-3 bg-black flex justify-center items-center overflow-hidden">
+        <video id="camera-video" autoplay playsinline muted class="w-full max-h-[380px] rounded-xl object-cover bg-zinc-900"></video>
+        <!-- Live Recording Countdown Overlay -->
+        <div id="live-rec-indicator" class="hidden absolute top-5 left-5 bg-black/75 backdrop-blur px-3 py-1 rounded-full border border-[#ff1e3c] flex items-center gap-2 text-xs font-bold text-white">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ff1e3c] animate-pulse"></span>
+          <span id="live-rec-text">REC 3.0s</span>
+        </div>
+        <!-- Live Progress Bar -->
+        <div id="live-rec-bar-wrap" class="hidden absolute bottom-5 left-6 right-6 h-1.5 bg-white/20 rounded-full overflow-hidden">
+          <div id="live-rec-bar" class="h-full bg-[#ff1e3c] w-0 transition-all duration-75 shadow-[0_0_10px_#ff1e3c]"></div>
+        </div>
+      </div>
+
+      <!-- Shutter Actions -->
+      <div class="p-4 flex flex-col items-center gap-2">
+        <div class="flex justify-center items-center gap-4 w-full">
+          <button id="btn-shutter" onclick="triggerCameraShutter()" class="neon-btn px-7 py-3 rounded-2xl text-sm font-bold text-white flex items-center gap-2">
+            <span id="shutter-label">📸 Jepret Foto</span>
+          </button>
+          <button onclick="closeCameraModal()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-white">Batal</button>
+        </div>
+        <p id="cam-hint-text" class="text-[11px] text-zinc-400 text-center">
+          Pilih <strong>Foto Live (3d)</strong> untuk merekam video 3 detik langsung dari kamera.
+        </p>
+        <div id="cam-fallback-actions" class="hidden flex-wrap justify-center gap-2 mt-1">
+          <button onclick="closeCameraModal(); document.getElementById('camera-fallback').click();" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15">
+            Buka Kamera Bawaan HP
+          </button>
+          <button onclick="runCameraSimulation()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#ff1e3c]/20 hover:bg-[#ff1e3c]/35 text-[#ff3b5c] border border-[#ff1e3c]/40">
+            Simulasi Kamera + Flash
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rendering Progress Overlay -->
+  <div id="render-overlay" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#0f0f13] rounded-2xl neon-border max-w-sm w-full p-6 text-center flex flex-col items-center gap-4">
+      <div class="w-12 h-12 rounded-full border-4 border-white/15 border-t-[#ff1e3c] animate-spin"></div>
+      <div>
+        <h3 id="render-title" class="text-base font-bold text-white">Merender Live Photo...</h3>
+        <p id="render-desc" class="text-xs text-zinc-400 mt-1">Mohon tunggu, jangan tutup halaman ini.</p>
+      </div>
+      <div class="w-full bg-zinc-800 rounded-full h-2.5 overflow-hidden">
+        <div id="render-progress-bar" class="bg-gradient-to-r from-[#ff1e3c] to-[#ff6b81] h-full w-0 transition-all duration-150"></div>
+      </div>
+      <span id="render-percent" class="text-xs font-mono text-[#ff3b5c] font-bold">0%</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & KONFIGURASI UTAMA ZANNFOTOLIVE
+    // =========================================================================
+    const PRESETS = [
+      { id: 'zoom-in', name: 'Zoom In', icon: '🔍' },
+      { id: 'zoom-out', name: 'Zoom Out', icon: '🔎' },
+      { id: 'cinematic', name: 'Cinematic', icon: '🎬' },
+      { id: '3d-motion', name: '3D Motion', icon: '🧊' },
+      { id: 'shake', name: 'Shake', icon: '⚡' },
+      { id: 'smooth', name: 'Smooth Motion', icon: '🌊' },
+      { id: 'parallax', name: 'Parallax', icon: '📐' },
+      { id: 'floating', name: 'Floating', icon: '☁️' },
+      { id: 'motion-blur', name: 'Motion Blur', icon: '💨' },
+      { id: 'cine-cam', name: 'Cinematic Camera', icon: '🎥' },
+    ];
+
+    const state = {
+      originalImage: null,
+      imageName: '',
+      // Non-destructive edits
+      edit: {
+        crop: 'original',
+        rotate: 0,
+        flipH: false,
+        flipV: false,
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        filter: 'normal',
+        text: '',
+        textColor: '#ffffff',
+        textSize: 36,
+        textY: 85,
+        sticker: '',
+      },
+      // Offscreen processed canvas (image after edits, ready for Live Photo animation)
+      editedCanvas: document.createElement('canvas'),
+      // Animation settings
+      anim: {
+        preset: 'zoom-in',
+        speed: 1.0,
+        duration: 4.0,
+        intensity: 60,
+        zoom: 1.18,
+        direction: 'auto',
+      },
+      // Playback state
+      isPlaying: false,
+      loop: true,
+      compareMode: false,
+      progress: 0, // 0..1
+      lastTimestamp: 0,
+      rafId: null,
+      // Camera stream
+      cameraStream: null,
+      cameraMode: 'photo', // 'photo' | 'live'
+      cameraFacing: 'environment', // 'environment' | 'user'
+      flashMode: 'off', // 'off' | 'on' | 'auto'
+      torchSupported: false,
+      isRecordingLive: false,
+      // Session history
+      history: [],
+    };
+
+    const previewCanvas = document.getElementById('preview-canvas');
+    const previewCtx = previewCanvas ? previewCanvas.getContext('2d') : null;
+    const originalCanvas = document.getElementById('original-canvas');
+    const originalCtx = originalCanvas ? originalCanvas.getContext('2d') : null;
+    const editorCanvas = document.getElementById('editor-canvas');
+    const editorCtx = editorCanvas ? editorCanvas.getContext('2d') : null;
+
+    function init() {
+      const presetGrid = document.getElementById('preset-grid');
+      if (presetGrid) {
+        presetGrid.innerHTML = PRESETS.map(p => `
+          <button type="button" data-preset="${p.id}" onclick="selectPreset('${p.id}')" class="preset-btn ${p.id === state.anim.preset ? 'active' : ''} px-3 py-2 rounded-xl text-xs font-semibold bg-[#181820] hover:bg-[#20202b] border border-white/10 text-zinc-200 flex items-center gap-2 transition text-left">
+            <span>${p.icon}</span>
+            <span class="truncate">${p.name}</span>
+          </button>
+        `).join('');
+      }
+
+      const fileUpload = document.getElementById('file-upload');
+      if (fileUpload) fileUpload.addEventListener('change', handleFileInput);
+
+      const cameraFallback = document.getElementById('camera-fallback');
+      if (cameraFallback) cameraFallback.addEventListener('change', handleFileInput);
+
+      updateAnimCtrl();
+      updateFlashUI();
+      updateHistoryBadge();
+    }
+
+    function setCameraMode(mode) {
+      state.cameraMode = mode;
+      const photoBtn = document.getElementById('cam-mode-photo');
+      const liveBtn = document.getElementById('cam-mode-live');
+      const shutterLabel = document.getElementById('shutter-label');
+
+      if (photoBtn && liveBtn) {
+        if (mode === 'live') {
+          liveBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-[#ff1e3c] text-white transition';
+          photoBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+        } else {
+          photoBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-[#ff1e3c] text-white transition';
+          liveBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition';
+        }
+      }
+      if (shutterLabel) {
+        shutterLabel.textContent = mode === 'live' ? '🔴 Rekam Live 3s' : '📸 Jepret Foto';
+      }
+    }
+
+    function cycleFlashMode() {
+      const order = ['off', 'on', 'auto'];
+      const idx = order.indexOf(state.flashMode);
+      state.flashMode = order[(idx + 1) % order.length];
+      applyTorchConstraint(state.flashMode === 'on');
+      updateFlashUI();
+    }
+
+    function updateFlashUI() {
+      const label = document.getElementById('flash-mode-label');
+      const badge = document.getElementById('flash-status-badge');
+      const btn = document.getElementById('btn-flash-toggle');
+      const upper = state.flashMode.toUpperCase();
+
+      if (label) label.textContent = upper;
+      if (badge) {
+        badge.textContent = state.torchSupported
+          ? `Flash: ${upper} (Torch)`
+          : `Flash: ${upper} (Screen)`;
+      }
+      if (btn) {
+        btn.classList.toggle('border-[#ff1e3c]', state.flashMode !== 'off');
+        btn.classList.toggle('text-[#ff3b5c]', state.flashMode !== 'off');
+      }
+    }
+
+    async function applyTorchConstraint(enable) {
+      try {
+        const track = state.cameraStream?.getVideoTracks?.()[0];
+        if (track && state.torchSupported && track.applyConstraints) {
+          await track.applyConstraints({ advanced: [{ torch: Boolean(enable) }] });
+        }
+      } catch (_) {
+        // Fallback to screen flash if torch constraint is rejected
+      }
+    }
+
+    async function triggerFlashEffect(enable) {
+      await applyTorchConstraint(enable);
+      const overlay = document.getElementById('screen-flash');
+      if (!overlay) return;
+      if (enable) {
+        overlay.classList.remove('hidden');
+        overlay.style.opacity = '0.92';
+      } else {
+        overlay.style.opacity = '0';
+        setTimeout(() => overlay.classList.add('hidden'), 180);
+      }
+    }
+
+    async function switchCameraFacing() {
+      state.cameraFacing = state.cameraFacing === 'environment' ? 'user' : 'environment';
+      await startCameraStream();
+    }
+
+    async function triggerCameraShutter() {
+      if (state.isRecordingLive) return;
+      if (state.cameraMode === 'live') {
+        await recordLiveCamera3s();
+        return;
+      }
+      const useFlash = state.flashMode === 'on' || state.flashMode === 'auto';
+      if (useFlash) {
+        await triggerFlashEffect(true);
+        await new Promise(r => setTimeout(r, 180));
+      }
+      captureCameraFrame();
+      if (useFlash) {
+        await triggerFlashEffect(false);
+      }
+    }
+
+    function stopCameraStream() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(t => t.stop());
+        state.cameraStream = null;
+      }
+      state.torchSupported = false;
+    }
+
+    function closeCameraModal() {
+      state.isRecordingLive = false;
+      stopCameraStream();
+      triggerFlashEffect(false);
+      document.getElementById('camera-modal')?.classList.add('hidden');
+    }
+
+    async function openCameraModal(mode = 'photo') {
+      state.cameraMode = mode;
+      setCameraMode(mode);
+      document.getElementById('cam-fallback-actions').classList.add('hidden');
+      document.getElementById('cam-fallback-actions').classList.remove('flex');
+      document.getElementById('cam-hint-text').innerHTML =
+        'Pilih <strong>Foto Live (3d)</strong> untuk merekam video 3 detik langsung dari kamera.';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('camera-modal').classList.remove('hidden');
+        showCameraFallbackOptions('Browser/WebView ini tidak mendukung getUserMedia langsung.');
+        return;
+      }
+      document.getElementById('camera-modal').classList.remove('hidden');
+      await startCameraStream();
+    }
+
+    function showCameraFallbackOptions(reason) {
+      const hint = document.getElementById('cam-hint-text');
+      hint.innerHTML = `<span class="text-amber-300 font-medium">${reason}</span>`;
+      const box = document.getElementById('cam-fallback-actions');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    async function startCameraStream() {
+      stopCameraStream();
+      try {
+        const constraintsList = [
+          { video: { facingMode: { ideal: state.cameraFacing } }, audio: false },
+          { video: true, audio: false }
+        ];
+        let stream = null;
+        let lastErr = null;
+        for (const c of constraintsList) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia(c);
+            break;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        if (!stream) throw lastErr || new Error('Kamera tidak dapat diakses');
+
+        state.cameraStream = stream;
+        const video = document.getElementById('camera-video');
+        video.srcObject = stream;
+        video.style.transform = state.cameraFacing === 'user' ? 'scaleX(-1)' : 'none';
+        document.getElementById('cam-fallback-actions').classList.add('hidden');
+        document.getElementById('cam-fallback-actions').classList.remove('flex');
+
+        // Cek dukungan hardware torch
+        const track = stream.getVideoTracks()[0];
+        const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+        state.torchSupported = Boolean(caps.torch && state.cameraFacing === 'environment');
+        updateFlashUI();
+      } catch (err) {
+        const name = err?.name || '';
+        let reason = 'Kamera diblokir oleh frame preview/browser.';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          reason = 'Izin kamera ditolak atau diblokir oleh kebijakan iframe preview.';
+        } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          reason = 'Perangkat kamera tidak terdeteksi.';
+        } else if (name === 'NotReadableError') {
+          reason = 'Kamera sedang dipakai aplikasi lain.';
+        }
+        showToast(reason, 'info');
+        showCameraFallbackOptions(`${reason} Gunakan tombol di bawah untuk kamera HP atau simulasi.`);
+      }
+    }
+
+    async function runCameraSimulation() {
+      const useFlash = state.flashMode === 'on' || state.flashMode === 'auto';
+      if (useFlash) {
+        await triggerFlashEffect(true);
+        await new Promise(r => setTimeout(r, 220));
+      }
+
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1350;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+      grad.addColorStop(0, '#140509');
+      grad.addColorStop(0.5, '#3b0714');
+      grad.addColorStop(1, '#09090d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = 'rgba(255, 30, 60, 0.55)';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(48, 48, c.width - 96, c.height - 96);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 56px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('ZANNFOTOLIVE', c.width / 2, c.height * 0.44);
+
+      ctx.fillStyle = '#ff3b5c';
+      ctx.font = '700 32px Inter, sans-serif';
+      ctx.fillText(
+        state.cameraMode === 'live' ? 'SIMULASI FOTO LIVE (3s)' : 'SIMULASI KAMERA + FLASH',
+        c.width / 2,
+        c.height * 0.51
+      );
+
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '500 26px Inter, sans-serif';
+      ctx.fillText(`Flash: ${state.flashMode.toUpperCase()} • ${new Date().toLocaleTimeString('id-ID')}`, c.width / 2, c.height * 0.58);
+
+      if (useFlash) await triggerFlashEffect(false);
+
+      const img = new Image();
+      img.onload = () => {
+        closeCameraModal();
+        loadNewImage(img, `simulasi-${state.cameraMode}-${Date.now()}.jpg`);
+        showToast('Foto simulasi berhasil dimuat ke Studio!', 'success');
+      };
+      img.src = c.toDataURL('image/jpeg', 0.92);
+    }
+
+    async function recordLiveCamera3s() {
+      const video = document.getElementById('camera-video');
+      if (!video.videoWidth || !state.cameraStream) return;
+
+      state.isRecordingLive = true;
+      const shutterBtn = document.getElementById('btn-shutter');
+      const recInd = document.getElementById('live-rec-indicator');
+      const recText = document.getElementById('live-rec-text');
+      const recBarWrap = document.getElementById('live-rec-bar-wrap');
+      const recBar = document.getElementById('live-rec-bar');
+
+      shutterBtn.disabled = true;
+      recInd.classList.remove('hidden');
+      recBarWrap.classList.remove('hidden');
+
+      const useFlash = state.flashMode === 'on' || state.flashMode === 'auto';
+      if (useFlash) await triggerFlashEffect(true);
+
+      // Ambil 1 frame foto utama untuk diedit/preview di Studio
+      const c = document.createElement('canvas');
+      c.width = video.videoWidth;
+      c.height = video.videoHeight;
+      const ctx = c.getContext('2d');
+      if (state.cameraFacing === 'user') {
+        ctx.translate(c.width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, 0, 0);
+      const snapshotDataUrl = c.toDataURL('image/jpeg', 0.92);
+
+      // Rekam video 3 detik
+      const candidates = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+      const mime = candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+
+      let recordedBlob = null;
+      if (mime) {
+        const recorder = new MediaRecorder(state.cameraStream, { mimeType: mime, videoBitsPerSecond: 3_500_000 });
+        const chunks = [];
+        recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        const done = new Promise(resolve => { recorder.onstop = resolve; });
+
+        recorder.start();
+        const durMs = 3000;
+        const startTs = performance.now();
+        await new Promise(resolve => {
+          function tick() {
+            const elapsed = performance.now() - startTs;
+            const remain = Math.max(0, (durMs - elapsed) / 1000);
+            recText.textContent = `REC ${remain.toFixed(1)}s`;
+            recBar.style.width = `${Math.min(100, (elapsed / durMs) * 100)}%`;
+            if (elapsed < durMs) {
+              requestAnimationFrame(tick);
+            } else {
+              resolve();
+            }
+          }
+          tick();
+        });
+        recorder.stop();
+        await done;
+        recordedBlob = new Blob(chunks, { type: mime });
+      } else {
+        await new Promise(r => setTimeout(r, 3000));
+      }
+
+      if (useFlash) await triggerFlashEffect(false);
+
+      state.isRecordingLive = false;
+      shutterBtn.disabled = false;
+      recInd.classList.add('hidden');
+      recBarWrap.classList.add('hidden');
+      recBar.style.width = '0%';
+
+      // Simpan video hasil rekam 3 detik ke Riwayat Sesi
+      if (recordedBlob) {
+        const fileName = `zannfotolive-cam-${Date.now()}.${ext}`;
+        const url = URL.createObjectURL(recordedBlob);
+        state.history.unshift({
+          id: Date.now(),
+          name: fileName,
+          format: ext.toUpperCase(),
+          duration: '3.0s',
+          timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+          thumb: snapshotDataUrl,
+          url,
+          blob: recordedBlob,
+          mime,
+        });
+        updateHistoryBadge();
+      }
+
+      // Muat frame utama ke Studio
+      const img = new Image();
+      img.onload = () => {
+        closeCameraModal();
+        loadNewImage(img, `live-cam-${Date.now()}.jpg`);
+        if (recordedBlob) {
+          showToast(`Video Live 3 detik (${ext.toUpperCase()}) tersimpan di Riwayat!`, 'success');
+        }
+      };
+      img.src = snapshotDataUrl;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'border-[#ff1e3c]/50 bg-[#14141a] text-white',
+        success: 'border-emerald-500/50 bg-[#0d1f18] text-emerald-200',
+        error: 'border-red-500 bg-[#2a0d12] text-red-200',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = `nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 ${
+          isActive
+            ? 'bg-[#ff1e3c] text-white shadow-[0_0_12px_rgba(255,30,60,0.5)]'
+            : 'text-zinc-400 hover:text-white'
+        }`;
+      });
+
+      if (tab === 'editor' && state.originalImage) {
+        renderEditedCanvas();
+        drawEditorPreview();
+      }
+      if (tab === 'riwayat') renderHistory();
+    }
+
+    // =========================================================================
+    // UPLOAD & CAMERA
+    // =========================================================================
+    function handleFileInput(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        showToast('Format file tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.', 'error');
+        e.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          loadNewImage(img, file.name);
+        };
+        img.onerror = () => showToast('Gagal membaca file gambar.', 'error');
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function loadNewImage(img, name) {
+      state.originalImage = img;
+      state.imageName = name || 'foto-kamera.jpg';
+      resetEdits(false);
+
+      document.getElementById('empty-state').classList.add('hidden');
+      document.getElementById('canvas-wrapper').classList.remove('hidden');
+      document.getElementById('canvas-wrapper').classList.add('flex');
+      document.getElementById('photo-meta-bar').classList.remove('hidden');
+      document.getElementById('photo-meta-bar').classList.add('flex');
+      document.getElementById('btn-goto-edit').classList.remove('hidden');
+      document.getElementById('btn-goto-edit').classList.add('flex');
+      document.getElementById('photo-name').textContent = state.imageName;
+
+      // Suggest filename
+      const baseName = state.imageName.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9-_]/g, '_');
+      document.getElementById('export-filename').value = `${baseName}-live`;
+
+      renderEditedCanvas();
+      syncCanvasSizes();
+      drawOriginalCompare();
+      state.progress = 0;
+      playAnimation();
+      showToast('Foto berhasil dimuat! Siap diubah menjadi Live Photo.', 'success');
+    }
+
+    function removePhoto() {
+      pauseAnimation();
+      state.originalImage = null;
+      state.imageName = '';
+      document.getElementById('empty-state').classList.remove('hidden');
+      document.getElementById('canvas-wrapper').classList.add('hidden');
+      document.getElementById('photo-meta-bar').classList.add('hidden');
+      document.getElementById('btn-goto-edit').classList.add('hidden');
+      document.getElementById('editor-canvas').classList.add('hidden');
+      document.getElementById('editor-actions-bar').classList.add('hidden');
+      document.getElementById('editor-empty-msg').classList.remove('hidden');
+      showToast('Foto telah dihapus dari Studio.', 'info');
+    }
+
+    function captureCameraFrame() {
+      const video = document.getElementById('camera-video');
+      if (!video.videoWidth) return;
+      const c = document.createElement('canvas');
+      c.width = video.videoWidth;
+      c.height = video.videoHeight;
+      c.getContext('2d').drawImage(video, 0, 0);
+      const img = new Image();
+      img.onload = () => {
+        closeCameraModal();
+        loadNewImage(img, `kamera-${Date.now()}.jpg`);
+      };
+      img.src = c.toDataURL('image/jpeg', 0.92);
+    }
+
+    // =========================================================================
+    // NON-DESTRUCTIVE PHOTO EDITOR
+    // =========================================================================
+    function setCrop(crop) {
+      state.edit.crop = crop;
+      document.querySelectorAll('.crop-btn').forEach(b => b.classList.toggle('active', b.dataset.crop === crop));
+      renderEditedCanvas();
+      drawEditorPreview();
+    }
+
+    function rotateImage(deg) {
+      state.edit.rotate = (state.edit.rotate + deg + 360) % 360;
+      renderEditedCanvas();
+      drawEditorPreview();
+    }
+
+    function toggleFlip(axis) {
+      if (axis === 'h') state.edit.flipH = !state.edit.flipH;
+      if (axis === 'v') state.edit.flipV = !state.edit.flipV;
+      renderEditedCanvas();
+      drawEditorPreview();
+    }
+
+    function setFilter(filter) {
+      state.edit.filter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      renderEditedCanvas();
+      drawEditorPreview();
+    }
+
+    function setSticker(emoji) {
+      state.edit.sticker = emoji;
+      renderEditedCanvas();
+      drawEditorPreview();
+    }
+
+    function updateEditControls() {
+      state.edit.brightness = +document.getElementById('edit-bright').value;
+      state.edit.contrast = +document.getElementById('edit-contrast').value;
+      state.edit.saturation = +document.getElementById('edit-sat').value;
+      state.edit.text = document.getElementById('edit-text').value;
+      state.edit.textColor = document.getElementById('edit-text-color').value;
+      state.edit.textSize = +document.getElementById('edit-text-size').value;
+      state.edit.textY = +document.getElementById('edit-text-y').value;
+
+      document.getElementById('val-bright').textContent = state.edit.brightness + '%';
+      document.getElementById('val-contrast').textContent = state.edit.contrast + '%';
+      document.getElementById('val-sat').textContent = state.edit.saturation + '%';
+      document.getElementById('val-text-size').textContent = state.edit.textSize + 'px';
+      document.getElementById('val-text-y').textContent = state.edit.textY + '%';
+
+      renderEditedCanvas();
+      drawEditorPreview();
+    }
+
+    function resetEdits(redraw = true) {
+      state.edit = {
+        crop: 'original', rotate: 0, flipH: false, flipV: false,
+        brightness: 100, contrast: 100, saturation: 100, filter: 'normal',
+        text: '', textColor: '#ffffff', textSize: 36, textY: 85, sticker: ''
+      };
+      document.getElementById('edit-bright').value = 100;
+      document.getElementById('edit-contrast').value = 100;
+      document.getElementById('edit-sat').value = 100;
+      document.getElementById('edit-text').value = '';
+      document.getElementById('edit-text-color').value = '#ffffff';
+      document.getElementById('edit-text-size').value = 36;
+      document.getElementById('edit-text-y').value = 85;
+      document.querySelectorAll('.crop-btn').forEach(b => b.classList.toggle('active', b.dataset.crop === 'original'));
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'normal'));
+
+      if (redraw && state.originalImage) {
+        updateEditControls();
+        showToast('Semua editan foto direset.', 'info');
+      }
+    }
+
+    function buildFilterString() {
+      let f = `brightness(${state.edit.brightness}%) contrast(${state.edit.contrast}%) saturate(${state.edit.saturation}%)`;
+      switch (state.edit.filter) {
+        case 'vivid': f += ' contrast(115%) saturate(135%)'; break;
+        case 'cinematic': f += ' contrast(112%) saturate(90%) sepia(18%)'; break;
+        case 'bw': f += ' grayscale(100%) contrast(115%)'; break;
+        case 'vintage': f += ' sepia(45%) contrast(95%) brightness(105%)'; break;
+        case 'neonred': f += ' contrast(120%) saturate(130%)'; break;
+      }
+      return f;
+    }
+
+    function renderEditedCanvas() {
+      const img = state.originalImage;
+      if (!img) return;
+
+      // Determine crop source rect
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (state.edit.crop !== 'original') {
+        const [rw, rh] = state.edit.crop.split(':').map(Number);
+        const targetRatio = rw / rh;
+        const srcRatio = sw / sh;
+        if (srcRatio > targetRatio) {
+          sw = sh * targetRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = sw / targetRatio;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+      }
+
+      // Limit working resolution for smooth real-time editing
+      const maxDim = 1280;
+      const scale = Math.min(1, maxDim / Math.max(sw, sh));
+      const dw = Math.round(sw * scale);
+      const dh = Math.round(sh * scale);
+
+      const isRotated90 = state.edit.rotate % 180 !== 0;
+      const c = state.editedCanvas;
+      c.width = isRotated90 ? dh : dw;
+      c.height = isRotated90 ? dw : dh;
+      const ctx = c.getContext('2d');
+
+      ctx.save();
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.filter = buildFilterString();
+      ctx.translate(c.width / 2, c.height / 2);
+      ctx.rotate((state.edit.rotate * Math.PI) / 180);
+      ctx.scale(state.edit.flipH ? -1 : 1, state.edit.flipV ? -1 : 1);
+      ctx.drawImage(img, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+
+      // Neon Red tint overlay
+      if (state.edit.filter === 'neonred') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+        grad.addColorStop(0, 'rgba(255, 30, 60, 0.35)');
+        grad.addColorStop(1, 'rgba(20, 0, 10, 0.15)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.restore();
+      }
+
+      // Text Overlay
+      if (state.edit.text.trim()) {
+        ctx.save();
+        const fSize = Math.max(16, Math.round((state.edit.textSize / 600) * Math.min(c.width, c.height) * 1.4));
+        ctx.font = `800 ${fSize}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = state.edit.textColor;
+        ctx.shadowColor = 'rgba(0,0,0,0.85)';
+        ctx.shadowBlur = 12;
+        ctx.fillText(state.edit.text, c.width / 2, (state.edit.textY / 100) * c.height);
+        ctx.restore();
+      }
+
+      // Sticker Overlay
+      if (state.edit.sticker) {
+        ctx.save();
+        const sSize = Math.round(Math.min(c.width, c.height) * 0.16);
+        ctx.font = `${sSize}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.edit.sticker, c.width * 0.84, c.height * 0.16);
+        ctx.restore();
+      }
+
+      syncCanvasSizes();
+      drawLiveFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.progress);
+    }
+
+    function drawEditorPreview() {
+      if (!state.originalImage) return;
+      document.getElementById('editor-empty-msg').classList.add('hidden');
+      editorCanvas.classList.remove('hidden');
+      document.getElementById('editor-actions-bar').classList.remove('hidden');
+      document.getElementById('editor-actions-bar').classList.add('flex');
+
+      editorCanvas.width = state.editedCanvas.width;
+      editorCanvas.height = state.editedCanvas.height;
+      editorCtx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
+      editorCtx.drawImage(state.editedCanvas, 0, 0);
+    }
+
+    function applyAndGoStudio() {
+      renderEditedCanvas();
+      syncCanvasSizes();
+      switchTab('studio');
+      playAnimation();
+      showToast('Perubahan editor berhasil diterapkan ke Live Photo!', 'success');
+    }
+
+    // =========================================================================
+    // LIVE PHOTO ANIMATION ENGINE (10 REAL CANVAS PRESETS)
+    // =========================================================================
+    function syncCanvasSizes() {
+      const src = state.editedCanvas;
+      if (!src.width || !src.height) return;
+      previewCanvas.width = src.width;
+      previewCanvas.height = src.height;
+      originalCanvas.width = src.width;
+      originalCanvas.height = src.height;
+    }
+
+    function drawOriginalCompare() {
+      if (!state.originalImage) return;
+      originalCtx.clearRect(0, 0, originalCanvas.width, originalCanvas.height);
+      originalCtx.drawImage(state.originalImage, 0, 0, originalCanvas.width, originalCanvas.height);
+    }
+
+    function selectPreset(id) {
+      state.anim.preset = id;
+      const found = PRESETS.find(p => p.id === id);
+      document.getElementById('active-preset-label').textContent = found ? found.name : id;
+      document.querySelectorAll('#preset-grid .preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === id));
+      if (state.originalImage) {
+        state.progress = 0;
+        playAnimation();
+      }
+    }
+
+    function updateAnimCtrl() {
+      state.anim.speed = +document.getElementById('ctrl-speed').value;
+      state.anim.duration = +document.getElementById('ctrl-duration').value;
+      state.anim.intensity = +document.getElementById('ctrl-intensity').value;
+      state.anim.zoom = +document.getElementById('ctrl-zoom').value;
+      state.anim.direction = document.getElementById('ctrl-direction').value;
+
+      document.getElementById('val-speed').textContent = state.anim.speed.toFixed(1) + 'x';
+      document.getElementById('val-duration').textContent = state.anim.duration.toFixed(1) + ' dtk';
+      document.getElementById('val-intensity').textContent = state.anim.intensity + '%';
+      document.getElementById('val-zoom').textContent = state.anim.zoom.toFixed(2) + 'x';
+      document.getElementById('time-total').textContent = state.anim.duration.toFixed(1) + 's';
+    }
+
+    function resetAnimationSettings() {
+      document.getElementById('ctrl-speed').value = 1.0;
+      document.getElementById('ctrl-duration').value = 4.0;
+      document.getElementById('ctrl-intensity').value = 60;
+      document.getElementById('ctrl-zoom').value = 1.18;
+      document.getElementById('ctrl-direction').value = 'auto';
+      updateAnimCtrl();
+      selectPreset('zoom-in');
+      showToast('Pengaturan animasi direset.', 'info');
+    }
+
+    function getDirectionVector(dir) {
+      switch (dir) {
+        case 'left': return [-1, 0];
+        case 'right': return [1, 0];
+        case 'up': return [0, -1];
+        case 'down': return [0, 1];
+        default: return [1, -0.35];
+      }
+    }
+
+    /**
+     * Core renderer: draws a single frame at normalized time `t` (0..1)
+     * Shared by both live preview and video/GIF export so output matches 1:1.
+     */
+    function drawLiveFrame(ctx, w, h, t) {
+      const src = state.editedCanvas;
+      if (!src.width || !src.height) return;
+
+      const amt = state.anim.intensity / 100;
+      const maxZoom = state.anim.zoom;
+      const [dx, dy] = getDirectionVector(state.anim.direction);
+      const ease = 0.5 - 0.5 * Math.cos(t * Math.PI * 2); // smooth 0 -> 1 -> 0
+      const lin = t; // 0 -> 1
+
+      ctx.save();
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, w, h);
+
+      const drawTransformed = (scaleX, scaleY, tx, ty, rot = 0, skewX = 0, alpha = 1) => {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(w / 2 + tx, h / 2 + ty);
+        if (rot) ctx.rotate(rot);
+        if (skewX) ctx.transform(1, 0, skewX, 1, 0, 0);
+        ctx.scale(scaleX, scaleY);
+        ctx.drawImage(src, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      };
+
+      switch (state.anim.preset) {
+        case 'zoom-in': {
+          const s = 1 + (maxZoom - 1) * ease;
+          drawTransformed(s, s, dx * w * 0.02 * amt * ease, dy * h * 0.02 * amt * ease);
+          break;
+        }
+        case 'zoom-out': {
+          const s = maxZoom - (maxZoom - 1) * ease;
+          drawTransformed(s, s, dx * w * 0.02 * amt * (1 - ease), dy * h * 0.02 * amt * (1 - ease));
+          break;
+        }
+        case 'cinematic': {
+          const s = 1.06 + (maxZoom - 1) * 0.85 * lin;
+          const tx = dx * w * 0.04 * amt * (lin - 0.5) * 2;
+          const ty = dy * h * 0.03 * amt * (lin - 0.5) * 2;
+          drawTransformed(s, s, tx, ty, 0.015 * amt * Math.sin(lin * Math.PI * 2));
+          // Subtle cinematic bars + vignette
+          const barH = h * 0.05 * amt;
+          ctx.fillStyle = 'rgba(0,0,0,0.85)';
+          ctx.fillRect(0, 0, w, barH);
+          ctx.fillRect(0, h - barH, w, barH);
+          break;
+        }
+        case '3d-motion': {
+          const wave = Math.sin(t * Math.PI * 2);
+          const s = 1.1 + (maxZoom - 1) * 0.5;
+          const skewX = wave * 0.08 * amt;
+          const scaleX = s * (1 - Math.abs(wave) * 0.04 * amt);
+          const tx = wave * w * 0.03 * amt;
+          const ty = Math.cos(t * Math.PI * 2) * h * 0.02 * amt;
+          drawTransformed(scaleX, s, tx, ty, wave * 0.025 * amt, skewX);
+          break;
+        }
+        case 'shake': {
+          const s = 1.12;
+          const freq = t * Math.PI * 16;
+          const tx = Math.sin(freq * 1.3) * w * 0.015 * amt;
+          const ty = Math.cos(freq * 1.7) * h * 0.015 * amt;
+          const rot = Math.sin(freq) * 0.012 * amt;
+          drawTransformed(s, s, tx, ty, rot);
+          break;
+        }
+        case 'smooth': {
+          const s = 1.12 + (maxZoom - 1) * 0.35;
+          const tx = Math.sin(t * Math.PI * 2) * w * 0.045 * amt * dx;
+          const ty = Math.cos(t * Math.PI * 2) * h * 0.025 * amt * (dy || 0.6);
+          drawTransformed(s, s, tx, ty);
+          break;
+        }
+        case 'parallax': {
+          const s = 1.08 + (maxZoom - 1) * 0.65 * ease;
+          const tx = (ease - 0.5) * w * 0.06 * amt * dx;
+          const ty = (ease - 0.5) * h * 0.04 * amt * dy;
+          drawTransformed(s * 1.04, s * 1.04, tx * 0.5, ty * 0.5, 0, 0, 0.5);
+          drawTransformed(s, s, tx, ty, 0, 0, 0.92);
+          break;
+        }
+        case 'floating': {
+          const s = 1.1 + (maxZoom - 1) * 0.3;
+          const ty = Math.sin(t * Math.PI * 2) * h * 0.035 * amt;
+          const rot = Math.sin(t * Math.PI * 2) * 0.018 * amt;
+          drawTransformed(s, s, 0, ty, rot);
+          break;
+        }
+        case 'motion-blur': {
+          const s = 1.12 + (maxZoom - 1) * 0.45 * ease;
+          const baseTx = Math.sin(t * Math.PI * 2) * w * 0.05 * amt * dx;
+          // Draw 4 ghosted frames for smooth motion trail
+          for (let i = 3; i >= 0; i--) {
+            const offset = i * 0.025;
+            const gTx = Math.sin((t - offset) * Math.PI * 2) * w * 0.05 * amt * dx;
+            const alpha = i === 0 ? 1 : 0.25 / i;
+            drawTransformed(s, s, gTx, 0, 0, 0, alpha);
+          }
+          break;
+        }
+        case 'cine-cam': {
+          const s = 1.08 + (maxZoom - 1) * 0.7 * ease;
+          const tx = Math.sin(t * Math.PI * 2) * w * 0.04 * amt * dx;
+          const ty = Math.sin(t * Math.PI * 4) * h * 0.02 * amt;
+          const rot = Math.cos(t * Math.PI * 2) * 0.022 * amt;
+          drawTransformed(s, s, tx, ty, rot);
+          // Soft vignette
+          const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.72);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, `rgba(0,0,0,${0.48 * amt})`);
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, w, h);
+          break;
+        }
+      }
+      ctx.restore();
+    }
+
+    // Playback Loop
+    function animationStep(ts) {
+      if (!state.isPlaying) return;
+      if (!state.lastTimestamp) state.lastTimestamp = ts;
+      const dt = (ts - state.lastTimestamp) / 1000;
+      state.lastTimestamp = ts;
+
+      state.progress += (dt * state.anim.speed) / state.anim.duration;
+      if (state.progress >= 1) {
+        if (state.loop) {
+          state.progress %= 1;
+        } else {
+          state.progress = 1;
+          pauseAnimation();
+        }
+      }
+
+      drawLiveFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.progress);
+      document.getElementById('progress-scrubber').value = Math.round(state.progress * 100);
+      document.getElementById('time-current').textContent = (state.progress * state.anim.duration).toFixed(1) + 's';
+
+      if (state.isPlaying) state.rafId = requestAnimationFrame(animationStep);
+    }
+
+    function playAnimation() {
+      if (!state.originalImage) return showToast('Silakan upload foto terlebih dahulu.', 'error');
+      if (state.isPlaying) return;
+      state.isPlaying = true;
+      state.lastTimestamp = 0;
+      document.getElementById('live-dot').classList.add('animate-pulse');
+      document.getElementById('live-badge-text').textContent = 'LIVE';
+      state.rafId = requestAnimationFrame(animationStep);
+    }
+
+    function pauseAnimation() {
+      state.isPlaying = false;
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+      document.getElementById('live-dot').classList.remove('animate-pulse');
+      document.getElementById('live-badge-text').textContent = 'PAUSE';
+    }
+
+    function replayPreview() {
+      if (!state.originalImage) return showToast('Silakan upload foto terlebih dahulu.', 'error');
+      state.progress = 0;
+      playAnimation();
+    }
+
+    function triggerGeneratePreview() {
+      if (!state.originalImage) return showToast('Upload atau ambil foto terlebih dahulu.', 'error');
+      renderEditedCanvas();
+      syncCanvasSizes();
+      state.progress = 0;
+      playAnimation();
+      showToast(`Live Photo (${state.anim.preset}) berhasil dibuat & diputar!`, 'success');
+    }
+
+    function scrubAnimation(val) {
+      if (!state.originalImage) return;
+      state.progress = val / 100;
+      drawLiveFrame(previewCtx, previewCanvas.width, previewCanvas.height, state.progress);
+      document.getElementById('time-current').textContent = (state.progress * state.anim.duration).toFixed(1) + 's';
+    }
+
+    function toggleLoop() {
+      state.loop = !state.loop;
+      const btn = document.getElementById('btn-loop');
+      btn.textContent = `LOOP: ${state.loop ? 'ON' : 'OFF'}`;
+      btn.className = state.loop
+        ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#ff1e3c]/20 text-[#ff3b5c] border border-[#ff1e3c]/40'
+        : 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800 text-zinc-400 border border-white/10';
+    }
+
+    function toggleCompare() {
+      if (!state.originalImage) return;
+      state.compareMode = !state.compareMode;
+      const origBox = document.getElementById('orig-compare-box');
+      const liveBox = document.getElementById('live-compare-box');
+      const liveLabel = document.getElementById('live-compare-label');
+      const btn = document.getElementById('btn-compare');
+
+      if (state.compareMode) {
+        drawOriginalCompare();
+        origBox.classList.remove('hidden');
+        origBox.classList.add('flex');
+        liveBox.classList.remove('w-full');
+        liveBox.classList.add('w-1/2');
+        liveLabel.classList.remove('hidden');
+        btn.classList.add('border-[#ff1e3c]', 'text-[#ff3b5c]');
+      } else {
+        origBox.classList.add('hidden');
+        origBox.classList.remove('flex');
+        liveBox.classList.add('w-full');
+        liveBox.classList.remove('w-1/2');
+        liveLabel.classList.add('hidden');
+        btn.classList.remove('border-[#ff1e3c]', 'text-[#ff3b5c]');
+      }
+    }
+
+    // =========================================================================
+    // PURE-JS LIGHTWEIGHT GIF ENCODER (LZW + GLOBAL 256 COLOR PALETTE)
+    // =========================================================================
+    function encodeGIF(frames, width, height, delayCs) {
+      const bytes = [];
+      const writeStr = s => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); };
+      const writeU16 = v => { bytes.push(v & 0xff, (v >> 8) & 0xff); };
+
+      // Build uniform 6x6x6 + 40 grayscale palette (256 colors)
+      const palette = [];
+      for (let r = 0; r < 6; r++)
+        for (let g = 0; g < 6; g++)
+          for (let b = 0; b < 6; b++)
+            palette.push(r * 51, g * 51, b * 51);
+      for (let i = 0; i < 40; i++) {
+        const v = Math.round((i / 39) * 255);
+        palette.push(v, v, v);
+      }
+
+      const rgbToIdx = (r, g, b) => {
+        const ri = Math.round(r / 51);
+        const gi = Math.round(g / 51);
+        const bi = Math.round(b / 51);
+        return ri * 36 + gi * 6 + bi;
+      };
+
+      // Header
+      writeStr('GIF89a');
+      writeU16(width);
+      writeU16(height);
+      bytes.push(0xf7, 0, 0); // Global color table, 256 colors
+      for (let i = 0; i < palette.length; i++) bytes.push(palette[i]);
+
+      // NETSCAPE 2.0 Loop Extension
+      bytes.push(0x21, 0xff, 0x0b);
+      writeStr('NETSCAPE2.0');
+      bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
+
+      for (const rgba of frames) {
+        // Graphic Control Extension
+        bytes.push(0x21, 0xf9, 0x04, 0x04);
+        writeU16(delayCs);
+        bytes.push(0x00, 0x00);
+
+        // Image Descriptor
+        bytes.push(0x2c);
+        writeU16(0); writeU16(0); writeU16(width); writeU16(height);
+        bytes.push(0x00);
+
+        // Map pixels to palette
+        const indexed = new Uint8Array(width * height);
+        for (let i = 0, p = 0; i < rgba.length; i += 4, p++) {
+          indexed[p] = rgbToIdx(rgba[i], rgba[i + 1], rgba[i + 2]);
+        }
+
+        // LZW Encoding (minCodeSize = 8)
+        bytes.push(8);
+        const clearCode = 256, eoiCode = 257;
+        let dict = new Map();
+        let nextCode = 258, codeSize = 9;
+        const out = [];
+        let curByte = 0, curBits = 0;
+        const emit = code => {
+          curByte |= code << curBits;
+          curBits += codeSize;
+          while (curBits >= 8) {
+            out.push(curByte & 0xff);
+            curByte >>= 8;
+            curBits -= 8;
+          }
+        };
+
+        emit(clearCode);
+        let prefix = indexed[0];
+        for (let i = 1; i < indexed.length; i++) {
+          const k = indexed[i];
+          const key = (prefix << 8) | k;
+          if (dict.has(key)) {
+            prefix = dict.get(key);
+          } else {
+            emit(prefix);
+            if (nextCode < 4096) {
+              dict.set(key, nextCode++);
+              if (nextCode === (1 << codeSize) && codeSize < 12) codeSize++;
+            } else {
+              emit(clearCode);
+              dict.clear();
+              nextCode = 258;
+              codeSize = 9;
+            }
+            prefix = k;
+          }
+        }
+        emit(prefix);
+        emit(eoiCode);
+        if (curBits > 0) out.push(curByte & 0xff);
+
+        // Write sub-blocks
+        for (let i = 0; i < out.length; i += 255) {
+          const chunk = out.slice(i, i + 255);
+          bytes.push(chunk.length);
+          for (let j = 0; j < chunk.length; j++) bytes.push(chunk[j]);
+        }
+        bytes.push(0);
+      }
+
+      bytes.push(0x3b); // GIF Trailer
+      return new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+    }
+
+    // =========================================================================
+    // EXPORT (MP4 / WEBM / GIF) & SHARE
+    // =========================================================================
+    function showRenderOverlay(show, pct = 0, title = 'Merender Live Photo...') {
+      const ov = document.getElementById('render-overlay');
+      ov.classList.toggle('hidden', !show);
+      document.getElementById('render-title').textContent = title;
+      document.getElementById('render-progress-bar').style.width = `${Math.round(pct)}%`;
+      document.getElementById('render-percent').textContent = `${Math.round(pct)}%`;
+    }
+
+    function getTargetSize(quality) {
+      const src = state.editedCanvas;
+      const ratio = src.width / src.height;
+      let h = Number(quality);
+      let w = Math.round(h * ratio);
+      if (w % 2 !== 0) w++;
+      if (h % 2 !== 0) h++;
+      return { w, h };
+    }
+
+    async function exportLivePhoto(action = 'download') {
+      if (!state.originalImage) return showToast('Upload foto terlebih dahulu sebelum mengunduh.', 'error');
+      const format = document.getElementById('export-format').value;
+      const quality = document.getElementById('export-quality').value;
+      const customName = (document.getElementById('export-filename').value || 'zannfotolive').trim().replace(/[^a-zA-Z0-9-_]/g, '_');
+
+      const { w, h } = getTargetSize(quality);
+      const expCanvas = document.createElement('canvas');
+      expCanvas.width = w;
+      expCanvas.height = h;
+      const expCtx = expCanvas.getContext('2d');
+
+      pauseAnimation();
+      showRenderOverlay(true, 5, format === 'gif' ? 'Membuat Animasi GIF...' : 'Merender Video...');
+
+      try {
+        let blob, ext = format, mime = '';
+
+        if (format === 'gif') {
+          // Scale down slightly for fast client-side GIF encoding
+          const gifMax = quality === '1080' ? 480 : quality === '720' ? 380 : 280;
+          const gw = Math.round(Math.min(w, gifMax));
+          const gh = Math.round(gw * (h / w));
+          expCanvas.width = gw;
+          expCanvas.height = gh;
+
+          const totalFrames = 20;
+          const frames = [];
+          const delayCs = Math.max(4, Math.round((state.anim.duration * 100) / totalFrames));
+
+          for (let i = 0; i < totalFrames; i++) {
+            drawLiveFrame(expCtx, gw, gh, i / totalFrames);
+            frames.push(expCtx.getImageData(0, 0, gw, gh).data);
+            showRenderOverlay(true, 10 + (i / totalFrames) * 80, 'Mengodekan Frame GIF...');
+            await new Promise(r => setTimeout(r, 15));
+          }
+          blob = encodeGIF(frames, gw, gh, delayCs);
+          mime = 'image/gif';
+          ext = 'gif';
+        } else {
+          // Video via MediaRecorder
+          let candidates = format === 'mp4'
+            ? ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']
+            : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          mime = candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+          if (!mime) throw new Error('Browser ini tidak mendukung perekaman video MediaRecorder.');
+
+          if (format === 'mp4' && !mime.includes('mp4')) {
+            ext = 'webm';
+            showToast('Browser tidak mendukung MP4 native, otomatis beralih ke WEBM.', 'info');
+          }
+
+          const stream = expCanvas.captureStream(30);
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_000_000 });
+          const chunks = [];
+          recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+          const done = new Promise(resolve => { recorder.onstop = resolve; });
+          recorder.start();
+
+          const durMs = state.anim.duration * 1000;
+          const startTs = performance.now();
+          await new Promise(resolve => {
+            function tick() {
+              const elapsed = performance.now() - startTs;
+              const t = Math.min(1, elapsed / durMs);
+              drawLiveFrame(expCtx, w, h, t);
+              showRenderOverlay(true, Math.min(98, t * 100), `Merender Video (${ext.toUpperCase()})...`);
+              if (elapsed < durMs) {
+                requestAnimationFrame(tick);
+              } else {
+                resolve();
+              }
+            }
+            tick();
+          });
+
+          recorder.stop();
+          await done;
+          blob = new Blob(chunks, { type: mime });
+        }
+
+        const fileName = `${customName}.${ext}`;
+        const url = URL.createObjectURL(blob);
+
+        // Save to Session History
+        const thumbCanvas = document.createElement('canvas');
+        thumbCanvas.width = 240;
+        thumbCanvas.height = Math.round(240 * (h / w));
+        thumbCanvas.getContext('2d').drawImage(state.editedCanvas, 0, 0, thumbCanvas.width, thumbCanvas.height);
+
+        state.history.unshift({
+          id: Date.now(),
+          name: fileName,
+          format: ext.toUpperCase(),
+          duration: state.anim.duration.toFixed(1) + 's',
+          timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+          thumb: thumbCanvas.toDataURL('image/jpeg', 0.7),
+          url,
+          blob,
+          mime: mime || blob.type,
+        });
+        updateHistoryBadge();
+
+        showRenderOverlay(false);
+        playAnimation();
+
+        if (action === 'share') {
+          const file = new File([blob], fileName, { type: mime || blob.type });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: 'ZANNFOTOLIVE', text: 'Hasil Live Photo saya dari ZANNFOTOLIVE!', files: [file] });
+            showToast('Berhasil dibagikan!', 'success');
+          } else {
+            triggerDownload(url, fileName);
+            showToast('Web Share tidak didukung di browser ini. File otomatis diunduh.', 'info');
+          }
+        } else {
+          triggerDownload(url, fileName);
+          showToast(`Berhasil mengunduh ${fileName}!`, 'success');
+        }
+      } catch (err) {
+        showRenderOverlay(false);
+        playAnimation();
+        showToast(err.message || 'Gagal merender Live Photo.', 'error');
+      }
+    }
+
+    function triggerDownload(url, fileName) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // =========================================================================
+    // SESSION HISTORY
+    // =========================================================================
+    function updateHistoryBadge() {
+      const badge = document.getElementById('history-badge');
+      badge.textContent = state.history.length;
+      badge.classList.toggle('hidden', state.history.length === 0);
+    }
+
+    function renderHistory() {
+      const grid = document.getElementById('history-grid');
+      const empty = document.getElementById('history-empty');
+      if (state.history.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = state.history.map(item => `
+        <div class="bg-[#0f0f13] rounded-2xl border border-white/10 overflow-hidden flex flex-col">
+          <div class="relative bg-black h-40 flex items-center justify-center overflow-hidden">
+            <img src="${item.thumb}" alt="${item.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-2 right-2 bg-[#ff1e3c] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${item.format}</span>
+          </div>
+          <div class="p-3.5 flex flex-col gap-2">
+            <div class="text-xs font-bold text-white truncate">${item.name}</div>
+            <div class="text-[11px] text-zinc-400 flex justify-between">
+              <span>Durasi: ${item.duration}</span>
+              <span>${item.timestamp}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-1">
+              <button onclick="downloadHistory(${item.id})" class="py-1.5 rounded-lg text-[11px] font-bold bg-[#ff1e3c] hover:bg-[#ff3b5c] text-white">Unduh</button>
+              <button onclick="deleteHistory(${item.id})" class="py-1.5 rounded-lg text-[11px] font-bold bg-zinc-800 hover:bg-red-500/20 text-zinc-300 hover:text-red-400 border border-white/10">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadHistory(id) {
+      const item = state.history.find(i => i.id === id);
+      if (item) triggerDownload(item.url, item.name);
+    }
+
+    function deleteHistory(id) {
+      const idx = state.history.findIndex(i => i.id === id);
+      if (idx !== -1) {
+        URL.revokeObjectURL(state.history[idx].url);
+        state.history.splice(idx, 1);
+        updateHistoryBadge();
+        renderHistory();
+      }
+    }
+
+    function clearHistory() {
+      state.history.forEach(i => URL.revokeObjectURL(i.url));
+      state.history = [];
+      updateHistoryBadge();
+      renderHistory();
+      showToast('Riwayat sesi dikosongkan.', 'info');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
